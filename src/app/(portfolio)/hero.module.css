@@ -297,3 +297,40 @@
     bottom: 12%;
   }
 }
+
+@media (max-width: 700px) {
+  .site {
+    padding-top: 92px;
+  }
+
+  .site .stage {
+    height: clamp(82vw, calc(78svh - 92px), 122vw);
+    --tinggi: 82%;
+    --atas: 100%;
+    --kiri: 50%;
+  }
+
+  .stage .title {
+    width: 94%;
+    height: auto;
+    left: 3%;
+    top: calc(33.6% - 7vw);
+    transform: translateY(-50%);
+  }
+
+  .stage .outline {
+    clip-path: inset(calc(33.6% - 7vw) 0 0);
+  }
+
+  .site .stage .scroll {
+    width: 46px;
+    height: 46px;
+    box-shadow: 0 0 0 7px #222;
+  }
+
+  .site .about {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding: 68px 7% 48px;
+  }
+}
