@@ -287,26 +287,26 @@
 
 /* Mobile */
 
+/* Mobile */
+
 @media (max-width: 700px) {
   .site {
     padding-top: 85px;
   }
-  .decoration {
-    width: 43%;
-    left: 12%;
-    bottom: 12%;
-  }
-}
 
-@media (max-width: 700px) {
-  .site .stage {
-    --tinggi: 92%;
-    --judul: 55%;
-    --atas: 100%;
+  .stage {
+    --tinggi: 98%;
     --kiri: 50%;
+    --atas: 100%;
+    --judul: 43%;
+
+    position: relative;
+    width: 100%;
+    height: 68vw;
+    margin: 0 auto;
   }
 
-  .stage .title {
+  .title {
     width: 88%;
     height: auto;
     left: 6%;
@@ -314,16 +314,40 @@
     transform: translateY(-50%);
   }
 
-  .stage .outline {
+  .photo {
+    background-position: var(--kiri) var(--atas);
+    background-size: auto var(--tinggi);
+    background-repeat: no-repeat;
+  }
+
+  .outline {
     display: block;
+    mask-position: var(--kiri) var(--atas);
+    mask-size: auto var(--tinggi);
+    mask-repeat: no-repeat;
     clip-path: inset(var(--judul) 0 0);
   }
 
-  .stage .outline .title {
-    width: 88%;
-    left: 6%;
-    top: var(--judul);
-    transform: translateY(-50%);
+  .outline .title {
+    fill: none;
+    stroke: white;
     stroke-width: 2px;
+  }
+
+  .decoration {
+    width: 43%;
+    left: 12%;
+    bottom: 12%;
+  }
+
+  .site .scroll {
+    width: 48px;
+    height: 48px;
+    box-shadow: 0 0 0 7px #222;
+  }
+
+  .site .scroll svg {
+    width: 21px;
+    height: 21px;
   }
 }
