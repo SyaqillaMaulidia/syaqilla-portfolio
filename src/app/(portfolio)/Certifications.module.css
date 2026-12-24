@@ -73,7 +73,7 @@
   justify-items: end;
   gap: 4px;
 }
-.links a {
+.links :is(a, .view) {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -88,18 +88,18 @@
   border: 1px solid #bcaea4;
   border-radius: 30px;
 }
-.links a:hover,
-.links a:focus-visible {
+.links :is(a, .view):hover,
+.links :is(a, .view):focus-visible {
   background: #191817;
   border-color: #191817;
   color: white;
 }
-.links a:hover svg,
-.links a:focus-visible svg {
+.links :is(a, .view):hover svg,
+.links :is(a, .view):focus-visible svg {
   color: #ff8000;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .links a {
+  .links :is(a, .view) {
     transition:
       background-color 0.18s,
       color 0.18s,
@@ -133,8 +133,122 @@
     flex-wrap: wrap;
     gap: 8px;
   }
-  .links a {
+  .links :is(a, .view) {
     min-height: 36px;
     font-size: 12px;
+  }
+}
+.links .view {
+  background: transparent;
+  cursor: pointer;
+}
+.modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  width: min(94vw, 940px);
+  max-width: none;
+  max-height: 92dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #fffaf6;
+  color: #191817;
+  font-family: "Manrope Variable", Arial, sans-serif;
+}
+.modal::backdrop {
+  background: #191511b8;
+  backdrop-filter: blur(6px);
+}
+:global(html):has(.modal[open]) {
+  overflow: hidden;
+}
+.panel {
+  padding: clamp(12px, 2vw, 22px);
+}
+.toolbar,
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+.toolbar {
+  margin-bottom: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.modal button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  border: 0;
+  border-radius: 24px;
+  font: inherit;
+  flex: none;
+}
+.toolbar button {
+  width: 42px;
+  height: 42px;
+  background: #f0e8e1;
+  color: #191817;
+}
+.paper {
+  display: grid;
+  place-items: center;
+  background: #eee6df;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.paper img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 65dvh;
+  object-fit: contain;
+}
+.paper iframe {
+  display: block;
+  width: 100%;
+  height: 65dvh;
+  border: 0;
+}
+.actions {
+  margin-top: 14px;
+  color: #695950;
+  font-size: 13px;
+}
+.actions button {
+  margin-left: auto;
+  background: #191817;
+  color: white;
+  padding: 0 18px;
+  min-height: 44px;
+  font-weight: 650;
+}
+.actions svg {
+  color: #ff8000;
+}
+.modal button:hover:enabled {
+  background: #ff8000;
+  color: #191817;
+}
+.modal button:hover svg {
+  color: inherit;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .modal[open] {
+    animation: appear 0.18s ease-out;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
 }

@@ -1,3 +1,4 @@
+import CertificatePreview from "./CertificatePreview";
 import { ArrowUpRight, Award } from "lucide-react";
 import { getPortfolio, safeUrl, sections } from "./data";
 import s from "./Certifications.module.css";
@@ -50,7 +51,15 @@ export default async function Certifications() {
               <div className={s.links}>
                 {files.map(
                   ([label, url]) =>
-                    url && (
+                    url &&
+                    (label !== "Website" ? (
+                      <CertificatePreview
+                        key={label}
+                        url={url}
+                        title={item.title}
+                        label={label}
+                      />
+                    ) : (
                       <a
                         key={label}
                         href={url}
@@ -61,7 +70,7 @@ export default async function Certifications() {
                         {label}
                         <ArrowUpRight size={16} aria-hidden="true" />
                       </a>
-                    ),
+                    )),
                 )}
               </div>
             </li>
