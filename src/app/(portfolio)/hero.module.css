@@ -301,18 +301,17 @@
 @media (max-width: 700px) {
   .site .stage {
     --tinggi: 92%;
-    --judul: 44%;
+    --judul: 55%;
     --atas: 100%;
     --kiri: 50%;
   }
 
   .stage .title {
-    width: 98%;
+    width: 88%;
     height: auto;
-    left: 1%;
+    left: 6%;
     top: var(--judul);
-    transform: translateY(-50%) scaleY(1.55);
-    transform-origin: center;
+    transform: translateY(-50%);
   }
 
   .stage .outline {
@@ -321,11 +320,10 @@
   }
 
   .stage .outline .title {
-    width: 98%;
-    left: 1%;
+    width: 88%;
+    left: 6%;
     top: var(--judul);
-    transform: translateY(-50%) scaleY(1.55);
-    transform-origin: center;
+    transform: translateY(-50%);
     stroke-width: 2px;
   }
 }
