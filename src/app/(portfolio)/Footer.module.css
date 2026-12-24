@@ -1,0 +1,366 @@
+.footer {
+  position: relative;
+  overflow: hidden;
+
+  background: #151515;
+  color: #f8f5ef;
+
+  margin-top: 48px;
+
+  border-radius: 30px 30px 0 0;
+
+  font-family: "Manrope Variable", sans-serif;
+}
+
+.container {
+  width: min(86%, 1100px);
+  margin: 0 auto;
+  padding: 48px 0 24px;
+}
+
+/* Contact section */
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.subtitle {
+  margin: 0;
+
+  font-family: "Instrument Serif", serif;
+  font-style: italic;
+  font-size: 24px;
+  font-weight: 400;
+
+  color: #ff914d;
+}
+
+.heading {
+  margin: 0;
+
+  font-size: clamp(40px, 5vw, 66px);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -0.075em;
+
+  color: #f8f5ef;
+}
+
+.heading em {
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.045em;
+
+  color: #f8f5ef;
+
+  transition: color 0.4s ease;
+}
+
+.heading:hover em {
+  color: #ff914d;
+}
+
+/* Circle button */
+
+.footer .contactButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 66px;
+  height: 66px;
+
+  border-radius: 50%;
+
+  background: #ff7900;
+  color: #151515;
+
+  transition:
+    transform 0.45s ease,
+    background 0.35s ease;
+}
+
+.footer .contactButton:hover {
+  transform: rotate(-12deg) scale(1.08);
+  background: #ff9b47;
+}
+
+.contactButton svg {
+  transition: transform 0.4s ease;
+}
+
+.contactButton:hover svg {
+  transform: translate(4px, -4px);
+}
+
+/* Social media */
+
+.socials {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 30px;
+
+  margin-top: 28px;
+}
+
+.footer .socialLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.3px;
+
+  text-decoration: none;
+  color: #e2dfdb;
+
+  transition: color 0.3s ease;
+}
+
+.footer .socialLink:hover {
+  color: #ff914d;
+}
+
+.arrow {
+  opacity: 0;
+  transform: translate(-5px, 5px);
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.socialLink:hover .arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* Divider */
+
+.divider {
+  width: 100%;
+  height: 1px;
+  margin-top: 30px;
+
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.rotatingText {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 22px 0;
+}
+.rotatingIcon {
+  color: #ff7900;
+  flex-shrink: 0;
+  animation: turn 14s linear infinite;
+}
+.textWrapper {
+  display: grid;
+  overflow: hidden;
+  text-align: center;
+  font:
+    italic 400 clamp(22px, 2.8vw, 34px)/1.35 "Instrument Serif",
+    Georgia,
+    serif;
+  color: #ded9d2;
+}
+.textWrapper span {
+  grid-area: 1/1;
+  align-self: center;
+  opacity: 0;
+  animation: swap 12s infinite both;
+}
+.textWrapper span:nth-child(2) {
+  animation-delay: 3s;
+}
+.textWrapper span:nth-child(3) {
+  animation-delay: 6s;
+}
+.textWrapper span:nth-child(4) {
+  animation-delay: 9s;
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes swap {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  3%,
+  22% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  25%,
+  100% {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+.rotatingText:hover * {
+  animation-play-state: paused;
+}
+.footer a:focus-visible {
+  outline: 2px solid #ff914d;
+  outline-offset: 4px;
+}
+/* Footer bottom */
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.13);
+  padding-top: 28px;
+}
+
+.bottom p {
+  margin: 0;
+
+  font-size: 14px;
+  font-weight: 400;
+
+  color: #aaa7a3;
+}
+
+.footer .backTop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  text-decoration: none;
+  color: #e8e5e0;
+
+  transition: color 0.3s ease;
+}
+
+.backTop svg {
+  transition: transform 0.3s ease;
+}
+
+.footer .backTop:hover {
+  color: #ff914d;
+}
+
+.backTop:hover svg {
+  transform: translateY(-5px);
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .footer {
+    margin-top: 50px;
+    border-radius: 30px 30px 0 0;
+  }
+
+  .container {
+    width: 86%;
+    padding: 36px 0 20px;
+  }
+
+  .top {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .subtitle {
+    font-size: 22px;
+  }
+
+  .heading {
+    font-size: clamp(36px, 10vw, 48px);
+    line-height: 1.08;
+  }
+
+  .heading em {
+    display: block;
+  }
+
+  .footer .contactButton {
+    width: 58px;
+    height: 58px;
+    margin-top: 38px;
+  }
+
+  .contactButton svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .socials {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 8px;
+
+    margin-top: 24px;
+  }
+
+  .footer .socialLink {
+    font-size: 14px;
+    gap: 8px;
+  }
+
+  .arrow {
+    display: none;
+  }
+
+  .divider {
+    margin-top: 26px;
+  }
+
+  .bottom {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .bottom {
+    padding-top: 22px;
+  }
+
+  .bottom p {
+    font-size: 11px;
+  }
+
+  .footer .backTop {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .footer * {
+    transition: none !important;
+    animation: none !important;
+  }
+  .textWrapper span:first-child {
+    opacity: 1;
+  }
+}

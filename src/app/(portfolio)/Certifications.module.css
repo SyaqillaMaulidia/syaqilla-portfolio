@@ -1,0 +1,140 @@
+.archive {
+  width: min(82%, 1200px);
+  margin: auto;
+  padding: clamp(40px, 5vw, 72px) 0;
+  scroll-margin-top: 110px;
+  display: grid;
+  grid-template-columns: 29% minmax(0, 1fr);
+  gap: 5%;
+  color: #191817;
+  font-family: "Manrope Variable", Arial, sans-serif;
+}
+.heading small {
+  font:
+    italic 22px/1.2 "Instrument Serif",
+    Georgia,
+    serif;
+  color: #a5440e;
+}
+.heading h2 {
+  font-size: clamp(32px, 3.6vw, 52px);
+  letter-spacing: -0.061em;
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 6px 0 0;
+}
+.heading span {
+  color: #ff8000;
+}
+.archive ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid #968a80;
+}
+.archive li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 19px 0;
+  border-bottom: 1px solid #d6cac2;
+}
+.seal {
+  color: #c95104;
+}
+.info {
+  overflow-wrap: anywhere;
+}
+.info h3 {
+  font-size: clamp(15px, 1.22vw, 17px);
+  font-weight: 650;
+  line-height: 1.48;
+  letter-spacing: -0.024em;
+  margin: 0;
+  text-wrap: pretty;
+}
+.info small,
+.info details {
+  display: block;
+  margin-top: 6px;
+  color: #65584f;
+  font-size: 14px;
+}
+.info summary {
+  cursor: pointer;
+}
+.info p {
+  white-space: pre-line;
+  line-height: 1.6;
+}
+.links {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 13px;
+  min-height: 38px;
+  font: inherit;
+  font-weight: 650;
+  font-size: 13px;
+  white-space: nowrap;
+  color: #191817;
+  text-decoration: none;
+  border: 1px solid #bcaea4;
+  border-radius: 30px;
+}
+.links a:hover,
+.links a:focus-visible {
+  background: #191817;
+  border-color: #191817;
+  color: white;
+}
+.links a:hover svg,
+.links a:focus-visible svg {
+  color: #ff8000;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .links a {
+    transition:
+      background-color 0.18s,
+      color 0.18s,
+      border-color 0.18s;
+  }
+}
+@media (max-width: 960px) {
+  .archive {
+    grid-template-columns: 100%;
+    gap: 24px;
+  }
+  .heading h2 {
+    font-size: clamp(32px, 6vw, 42px);
+  }
+}
+@media (max-width: 760px) {
+  .archive {
+    width: 88%;
+  }
+}
+@media (max-width: 600px) {
+  .archive li {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 10px;
+    padding: 16px 0;
+  }
+  .links {
+    grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .links a {
+    min-height: 36px;
+    font-size: 12px;
+  }
+}

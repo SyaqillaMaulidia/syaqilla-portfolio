@@ -1,0 +1,24 @@
+a.cv.cv {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+  border-radius: 99px;
+  background: #ff8626;
+  color: #171717;
+  text-decoration: none;
+  font:
+    700 14px/1.4 "Manrope Variable",
+    sans-serif;
+  padding: 13px 21px;
+}
+a.cv.cv svg {
+  color: inherit;
+}
+a.cv.cv:hover {
+  background: #ffad6b;
+}
+a.cv.cv:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}

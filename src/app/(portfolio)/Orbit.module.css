@@ -1,0 +1,138 @@
+.ring {
+  position: absolute;
+
+  left: 50%;
+  top: 78%;
+
+  width: min(52%, 101svh);
+  height: auto;
+
+  transform: translate(-50%, -50%) rotate(-12deg);
+
+  color: #ff7900;
+
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* Orbit belakang */
+
+.back {
+  z-index: -1;
+}
+
+/* Orbit depan */
+
+.front {
+  z-index: 3;
+}
+
+/* Titik orbit */
+
+.dot {
+  offset-path: path("M588 80 A288 68 0 1 1 12 80 A288 68 0 1 1 588 80 Z");
+
+  offset-anchor: 0 0;
+  offset-distance: 15%;
+}
+
+.dotFront {
+  opacity: 1;
+}
+
+.dotBack {
+  opacity: 0;
+}
+
+/* Animasi */
+
+@media (prefers-reduced-motion: no-preference) {
+  .ring {
+    animation: appear 1s ease-out both;
+  }
+
+  .dotFront {
+    animation:
+      travel 16s linear -2.4s infinite,
+      showFront 16s steps(1, end) -2.4s infinite;
+  }
+
+  .dotBack {
+    animation:
+      travel 16s linear -2.4s infinite,
+      showBack 16s steps(1, end) -2.4s infinite;
+  }
+}
+
+/* Pergerakan titik */
+
+@keyframes travel {
+  from {
+    offset-distance: 0%;
+  }
+
+  to {
+    offset-distance: 100%;
+  }
+}
+
+/* Tampil saat melewati bagian depan */
+
+@keyframes showFront {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Tampil saat melewati bagian belakang */
+
+@keyframes showBack {
+  0% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Animasi pertama kali masuk */
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+  .ring {
+    width: 83%;
+    top: 74%;
+  }
+
+  .ring path {
+    stroke-width: 1.5;
+  }
+
+  .dot {
+    r: 13px;
+  }
+}

@@ -1,0 +1,10 @@
+.byline {
+  display: block;
+  color: #8c4a24;
+  font-family: "Manrope Variable", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.2px;
+  overflow-wrap: anywhere;
+}
